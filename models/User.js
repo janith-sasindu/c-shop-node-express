@@ -40,3 +40,19 @@ const userSchema = new mongoose.Schema(
 const User = mongoose.model("User", userSchema)
 
 export default User;
+
+export function isAdmin(req){
+    if (req.user == null) {
+    res.status(401).json({
+      message: "unauthorized user",
+    });
+    return false;
+  }
+
+  if (req.user.role != "admin") {
+    res.status(403).json({
+      message: "only admin can create product",
+    });
+    return false;
+  }
+}
