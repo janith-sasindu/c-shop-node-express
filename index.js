@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import userRouter from "./routes/userRouter.js";
 import jwt from "jsonwebtoken";
+import productRouter from "./routes/productRouter.js";
 
 let mongoURI =
   "mongodb+srv://Admin:1234@cluster0.jjk5ve3.mongodb.net/?appName=Cluster0";
@@ -48,7 +49,7 @@ app.use((req, res, next) => {
 });
 
 app.use("/user", userRouter);
-
+app.use("/product", productRouter);  // here we are using product router for product related routes and we can access those routes using /product in postman
 
 app.listen(5000, () => {
   console.log("Server is running");
